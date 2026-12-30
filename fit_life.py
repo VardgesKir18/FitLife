@@ -7,7 +7,7 @@ print('Для получения данных по весу и росту, мо�
 
 # 1. Знакомство
 # TODO: Спроси у пользователя имя и сохрани в переменную user_name
-user_name = input('Ваше имя?').strip().capitalize()
+user_name = input('Ваше имя?').strip().title()
 # TODO: Спроси возраст и сохрани в user_age (не забудь преобразовать в число)
 while True:
     try:

@@ -1,30 +1,43 @@
 # Проект FitLife - MVP версия 1.0
-DWI = 30  # Аббривеатура - Daily Water Intake
+daily_water_intake = 30
+from_ml_to_l = 1000
 print('Мы рады приветствовать Вас в нашей сети фитнесс-залов FitLife!')
 print('Для работы, просим Вас заполнить анкету')
 print('Для получения данных по весу и росту, можете обратиться на ресепшн')
 
-
 # 1. Знакомство
 # TODO: Спроси у пользователя имя и сохрани в переменную user_name
+user_name = input('Ваше имя?').strip()
 # TODO: Спроси возраст и сохрани в user_age (не забудь преобразовать в число)
-user_name = input('Ваше имя? ')
-user_age = int(input('Сколько Вам полных лет? '))
-
+while True:
+    try:
+        user_age = int(input('Сколько Вам полных лет?'))
+        break
+    except ValueError:
+        print('Ошибка:требуется ввести целое число!')
 
 # 2. Сбор данных
 # TODO: Запроси вес (в кг) и сохрани в user_weight (тип float)
+while True:
+    try:
+        user_weight = float(input('Ваш вес (в кг, например 78.8)?'))
+        break
+    except ValueError:
+        print('Ошибка:требуется ввести число, как в примере!')
 # TODO: Запроси рост (в метрах, например 1.75) и сохрани в user_height (float)
-user_weight = float(input('Ваш вес (в кг, например 78.8)? '))
-user_height = float(input('Ваш рост (в метрах, например 1.75)? '))
+while True:
+    try:
+        user_height = float(input('Ваш рост (в метрах, например 1.75)?'))
+        break
+    except ValueError:
+        print('Ошибка:требуется ввести число, как в примере!')
+
 # 3. Логика расчетов (Функции как "черный ящик": используем арифметику)
 # Формула ИМТ: вес разделить на (рост в квадрате)
 # TODO: Расчет ИМТ с округлением:
-BMI = round(user_weight / (user_height ** 2), 1)
-
-# Подсчет воды: вес * 30 мл
-# TODO: Рассчитай water_needed
-water_needed = user_weight * DWI / 1000  # рассчет нормы потребления воды в л.
+bmi = round(user_weight / (user_height ** 2), 1)
+# Рассчет нормы потребления воды в литрах:
+water_needed = user_weight * daily_water_intake / from_ml_to_l
 
 # 4. Вывод красивого результата
 # TODO:Используй f-строку, чтобы вывести приветствие, например: "Привет, Иван!"
@@ -32,6 +45,6 @@ water_needed = user_weight * DWI / 1000  # рассчет нормы потре�
 print('-' * 50)
 print(f'Добрый день, {user_name}!')
 print(f'Ваш возраст {user_age} лет')
-print(f'Ваш ИМТ {BMI}')
+print(f'Ваш ИМТ {bmi}')
 print(f'Ваша норма потребления воды {water_needed:.1f} л. в день')
-print("Расчет окончен. Будьте здоровы!")
+print('Расчет окончен. Будьте здоровы!')
